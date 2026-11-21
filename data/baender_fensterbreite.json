@@ -1,5 +1,5 @@
 {
- "beschreibung": "Summe der Labels aller Pricing-Aufrufe einer Spaltenerzeugung bis zur Konvergenz; 30 Kunden, Zeitfenster der Breite 40/100/200, Kapazität 70, 6 Instanzen je Zelle. Rohzeilen einer früheren Messreihe, hier nur zusammengefasst, nicht neu gerechnet.",
+ "beschreibung": "Summe der Labels aller Pricing-Aufrufe einer Spaltengenerierung bis zur Konvergenz; 30 Kunden, Zeitfenster der Breite 40/100/200, Kapazität 70, 6 Instanzen je Zelle. Rohzeilen einer früheren Messreihe, hier nur zusammengefasst, nicht neu gerechnet.",
  "zeilen": [
   {
    "breite": 40,

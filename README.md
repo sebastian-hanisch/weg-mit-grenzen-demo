@@ -2,7 +2,7 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-weg-mit-grenzen-demo.streamlit.app/)**
 
-Demo der Reihe „Ressourcenwege und Spaltenerzeugung“ in der „Konzepte“-Reihe der Website „Sebastian Hanisch – Operations Research und Machine Learning“. Sie ist der Einstieg in die Frage, wie man in einem Netz den **billigsten Weg findet, wenn die Zeit eine Grenze hat**. Das Vehikel ist ein Netz mit 7 Knoten, das sich von Hand nachrechnen lässt, und eine selbst erzeugte Kundeninstanz im Stil der Solomon-Benchmarks (nicht die Originalinstanzen), an der die Zahl der Labels gemessen wird. Solche Wegsuchen sind das Teilproblem („Pricing“) der Spaltenerzeugung, etwa in [crew-pairing-demo](https://github.com/sebastian-hanisch/crew-pairing-demo); diese Demo erklärt das Verfahren dahinter.
+Demo der Reihe „Ressourcenwege und Spaltengenerierung“ in der „Konzepte“-Reihe der Website „Sebastian Hanisch – Operations Research und Machine Learning“. Sie ist der Einstieg in die Frage, wie man in einem Netz den **billigsten Weg findet, wenn die Zeit eine Grenze hat**. Das Vehikel ist ein Netz mit 7 Knoten, das sich von Hand nachrechnen lässt, und eine selbst erzeugte Kundeninstanz im Stil der Solomon-Benchmarks (nicht die Originalinstanzen), an der die Zahl der Labels gemessen wird. Solche Wegsuchen sind das Teilproblem („Pricing“) der Spaltengenerierung, etwa in [crew-pairing-demo](https://github.com/sebastian-hanisch/crew-pairing-demo); diese Demo erklärt das Verfahren dahinter.
 
 ## Kernfrage
 
@@ -50,7 +50,7 @@ Alle Zahlen sind Messungen an festen Instanzen. Die Zahl-zu-Test-Tabelle am Ende
 - Bei T = 60 hat nur 1 von 12 Instanzen eine Tour mit negativen Kosten, ab T = 80 haben alle 12 eine.
 - Gedächtnis k bei T = 200 (20 Kunden, dieselben 12 Instanzen): Der Median der Labels beträgt bei k = 1, 2, 3, 5, 8 der Reihe nach 2 436,5, 3 071,5, 3 766, 5 284 und 7 428,5; in allen 12 Instanzen nimmt die Zahl der Labels mit k nicht ab. Bei T = 100 gilt das nicht in allen Instanzen.
 
-**Dieselbe Frage in einer ganzen Spaltenerzeugung** (frühere Messreihe, nicht in dieser Demo neu gerechnet: 30 Kunden, Zeitfenster der Breite 40, 100 und 200, Kapazität 70, 6 Instanzen je Zelle, Summe der Labels aller Pricing-Aufrufe bis zur Konvergenz). Hier steht nicht die Zeitgrenze, sondern die **Fensterbreite**:
+**Dieselbe Frage in einer ganzen Spaltengenerierung** (frühere Messreihe, nicht in dieser Demo neu gerechnet: 30 Kunden, Zeitfenster der Breite 40, 100 und 200, Kapazität 70, 6 Instanzen je Zelle, Summe der Labels aller Pricing-Aufrufe bis zur Konvergenz). Hier steht nicht die Zeitgrenze, sondern die **Fensterbreite**:
 
 | Fensterbreite | Gedächtnis k | Labels (Median) | Labels (Mittel) | Labels (Maximum) | dominiert (Mittel) |
 |---|---|---|---|---|---|
@@ -92,7 +92,7 @@ Annahmen, Grenzen und bekannte Probleme (derselbe Wortlaut wie im Expander **⚠
 
 - **Handnetz:** 7 Knoten, 12 Kanten, ganze Zahlen für Kosten und Zeit je Kante, keine Kreise. Kosten und Zeit sind nicht negativ.
 - **Kundeninstanz:** selbst erzeugt im Stil der Solomon-Benchmarks (nicht die Originalinstanzen), 8 bis 20 Kunden gleichverteilt im Quadrat 100 × 100, Fahrzeit gleich Entfernung, Bedienzeit 10 je Kunde, Zeitfenster weit offen, Kapazität unbegrenzt.
-- **Prämien:** je Kunde das Doppelte seiner Entfernung zum Depot (die Dualpreise der ersten Runde einer Spaltenerzeugung, nicht die einer konvergierten).
+- **Prämien:** je Kunde das Doppelte seiner Entfernung zum Depot (die Dualpreise der ersten Runde einer Spaltengenerierung, nicht die einer konvergierten).
 - **Messgröße:** erzeugte Labels. Sekunden stehen nur zur Information da und sind nicht festgeschrieben.
 
 **Grenzen**
@@ -104,7 +104,7 @@ Annahmen, Grenzen und bekannte Probleme (derselbe Wortlaut wie im Expander **⚠
 
 **Bekannte Probleme und Unsicherheiten**
 
-- Die beiden Messreihen beantworten dieselbe Frage unter verschiedenen Bedingungen (Zeitgrenze bei weiten Fenstern ohne Kapazität; Fensterbreite in einer ganzen Spaltenerzeugung mit Kapazität 70) und sind nicht direkt vergleichbar.
+- Die beiden Messreihen beantworten dieselbe Frage unter verschiedenen Bedingungen (Zeitgrenze bei weiten Fenstern ohne Kapazität; Fensterbreite in einer ganzen Spaltengenerierung mit Kapazität 70) und sind nicht direkt vergleichbar.
 - Bei Gedächtnis k kleiner als die Zahl der Kunden kann eine Tour einen Kunden mehrfach besuchen; die App meldet das, wenn es vorkommt.
 - Die Ansichten wurden mit Streamlits Testwerkzeug und im Browser (Desktop und Telefonbreite) durchgesehen, nicht auf allen Geräten.
 
@@ -160,7 +160,7 @@ Die Laufzeit der Suite hängt von der Auslastung der Maschine ab und steht desha
 
 ## Bewusst nicht umgesetzt
 
-- **Dominanzregeln im Detail** (wann Dominanz falsch wird, wenn eine Größe fehlt), **Zeitfenster mit Warten**, **eine zweite begrenzte Größe** und **negative Kosten aus Dualpreisen einer laufenden Spaltenerzeugung**: Diese Demo hat nur eine Grenze, die Zeit, und feste Prämien.
+- **Dominanzregeln im Detail** (wann Dominanz falsch wird, wenn eine Größe fehlt), **Zeitfenster mit Warten**, **eine zweite begrenzte Größe** und **negative Kosten aus Dualpreisen einer laufenden Spaltengenerierung**: Diese Demo hat nur eine Grenze, die Zeit, und feste Prämien.
 - **Elementare Wege**: Das Gedächtnis k ist nur als Regler da, damit sich ein Weg nicht im Kreis dreht; ob k ausreicht, wird nicht geprüft.
 - **Zeitgrenze bei 30 oder mehr Kunden**, **Sekunden als Messgröße** und **ein PDF-Export** fehlen.
 - Keine Aussagen über öffentliche Benchmarks.

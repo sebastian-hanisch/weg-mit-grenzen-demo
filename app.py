@@ -52,7 +52,7 @@ st.markdown(
 Jede Kante eines Netzes hat **Kosten** und braucht **Zeit**. Der billigste Weg lässt sich mit **Dijkstra** finden, solange die Zeit keine Rolle spielt. Gilt eine **Zeitgrenze T**,
 kann der billigste Weg zu langsam sein, und der **billigste zulässige Weg** ist ein anderer. Dann genügt pro Knoten keine Zahl mehr, sondern eine Liste von **Labels**
 (Kosten, verbrauchte Zeit). Diese Demo rechnet das an einem Netz mit 7 Knoten von Hand nach und misst, wie schnell die Listen wachsen, wenn die Grenze weiter wird.
-Solche Wegsuchen mit Grenze sind das Teilproblem („Pricing“) der Spaltenerzeugung, etwa bei der Tourenplanung.
+Solche Wegsuchen mit Grenze sind das Teilproblem („Pricing“) der Spaltengenerierung, etwa bei der Tourenplanung.
 
 Weiter unten: fünf Experimente (🔬), der Abschnitt **🚧 Wo die Annahmen enden** und die Expander **📐 Mathematische Formulierung** und **⚠️ Annahmen, Grenzen und bekannte Probleme**.
 """
@@ -191,7 +191,7 @@ st.markdown(
     f"""
 Eine Kundeninstanz im Stil der Solomon-Benchmarks (selbst erzeugt, nicht die Originalinstanzen): Das Depot liegt in der Mitte eines Quadrats von 100 × 100, die Kunden sind gleichverteilt,
 die Fahrzeit ist die Entfernung, jede Bedienung dauert {int(C.SERVICE_TIME)}. Gesucht ist die billigste **Tour** ab Depot und zurück. Ihre Kosten sind die Entfernungen **minus eine Prämie je besuchtem Kunden**
-(das Doppelte seiner Entfernung zum Depot). Bei der Spaltenerzeugung heißen solche Prämien Dualpreise; hier sind es feste Zahlen. So kann eine Tour negative Kosten haben, also Gewinn bringen.
+(das Doppelte seiner Entfernung zum Depot). Bei der Spaltengenerierung heißen solche Prämien Dualpreise; hier sind es feste Zahlen. So kann eine Tour negative Kosten haben, also Gewinn bringen.
 Die Gesamtzeit der Tour einschließlich Rückweg darf T nicht überschreiten."""
 )
 with st.spinner("Das Verfahren läuft …"):
@@ -214,7 +214,7 @@ kind, text = ev.verdict_gross(settings.t, settings.n, settings.k, r, elementar)
 getattr(st, kind)(text)
 st.caption(
     f"Eine Rechnung, ein Zufalls-Seed ({settings.seed}). Rechenzeit dieser Rechnung: {g.sekunden:.1f} s; Sekunden hängen von der Last der Maschine ab und sind nicht festgeschrieben, "
-    "gezählt werden Labels. Prämien: Dualpreise der ersten Runde, nicht einer konvergierten Spaltenerzeugung."
+    "gezählt werden Labels. Prämien: Dualpreise der ersten Runde, nicht einer konvergierten Spaltengenerierung."
 )
 
 st.markdown("---")
@@ -236,7 +236,7 @@ st.dataframe(tabelle_t, hide_index=True, width="stretch")
 kind, text = ev.verdict_baender(zg["zeilen"], "T", "der Zeitgrenze", "T")
 getattr(st, kind)(text)
 st.markdown(
-    f"**Dieselbe Frage in der ganzen Spaltenerzeugung.** {fb['beschreibung']} Hier steht nicht die Zeitgrenze, sondern die **Fensterbreite** (wie weit die Zeitfenster der Kunden geöffnet sind)."
+    f"**Dieselbe Frage in der ganzen Spaltengenerierung.** {fb['beschreibung']} Hier steht nicht die Zeitgrenze, sondern die **Fensterbreite** (wie weit die Zeitfenster der Kunden geöffnet sind)."
 )
 st.plotly_chart(V.build_baender_breite(fb["zeilen"]), width="stretch", key="band_width_chart")
 tabelle_b = pd.DataFrame([
@@ -249,7 +249,7 @@ for kk in (1, 5):
     kind, text = ev.verdict_baender([z for z in fb["zeilen"] if z["k"] == kk], "breite", f"der Fensterbreite (k = {kk})", "Breite")
     getattr(st, kind)(text)
 st.caption(
-    "Hinweise: nur 12 Instanzen je Zelle bei der Zeitgrenze (20 Kunden), nur 6 Instanzen je Breite bei der Fensterbreite (30 Kunden); Prämien der ersten Runde, nicht einer konvergierten Spaltenerzeugung; "
+    "Hinweise: nur 12 Instanzen je Zelle bei der Zeitgrenze (20 Kunden), nur 6 Instanzen je Breite bei der Fensterbreite (30 Kunden); Prämien der ersten Runde, nicht einer konvergierten Spaltengenerierung; "
     "Sekunden hängen von der Last der Maschine ab und sind nicht festgeschrieben. Ein Median aus 6 Instanzen ist das Mittel der beiden mittleren Werte (deshalb die Nachkommastelle 5)."
 )
 with st.expander("Quellen der Zeilen"):
@@ -282,7 +282,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Was zeigt es |
 |---|---|---|
-| **Nur Kosten und Zeit entscheiden über Dominanz.** | Mit einer zweiten begrenzten Größe (Kapazität) oder mit Zeitfenstern genügt der Vergleich zweier Werte nicht mehr; die Messreihe über die Fensterbreite rechnet mit Fenstern und Kapazität 70 in einer ganzen Spaltenerzeugung und ist mit der Reihe über T nicht direkt vergleichbar. | Experiment 4 |
+| **Nur Kosten und Zeit entscheiden über Dominanz.** | Mit einer zweiten begrenzten Größe (Kapazität) oder mit Zeitfenstern genügt der Vergleich zweier Werte nicht mehr; die Messreihe über die Fensterbreite rechnet mit Fenstern und Kapazität 70 in einer ganzen Spaltengenerierung und ist mit der Reihe über T nicht direkt vergleichbar. | Experiment 4 |
 | **Die Kosten sind nicht negativ.** | Im Handnetz stimmt der Vergleich mit Dijkstra nur für nichtnegative Kosten; das Label-Setting selbst braucht nichtnegative Zeiten. In der Kundeninstanz sind die Kosten wegen der Prämien negativ, und das Verfahren endet nur, weil jede Fahrt Zeit braucht und T begrenzt. | Experiment 3 |
 | **Gedächtnis k = 5 reicht, um Kreise zu vermeiden.** | Mit k kleiner als die Zahl der Kunden kann eine Tour einen Kunden mehrfach besuchen; die Demo meldet das und rechnet nicht weiter dagegen an. | Experiment 3 |
 | **Gemessen wird an 12 bzw. 6 Instanzen je Zelle.** | Die Spanne zwischen Median und Maximum ist groß (Tabelle in Experiment 4); eine einzelne Instanz kann deutlich vom Median abweichen. | Experiment 4 |

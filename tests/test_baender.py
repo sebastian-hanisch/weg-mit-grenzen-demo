@@ -1,7 +1,7 @@
 """Feste Messreihen (data/*.json): Zusammenfassungen stimmen mit den Einzelwerten, jede Zeile nennt ihre Quelle, und die neu rechenbare Reihe wird in Stichproben nachgerechnet.
 
 Reihe über die Zeitgrenze (n = 20, k = 5, Zufalls-Seeds 0 bis 11): erzeugt von `tools/messreihe_baender.py zeitgrenze` mit demselben Kern wie die App.
-Reihe über die Fensterbreite: Rohzeilen einer früheren Messreihe (Spaltenerzeugung bis zur Konvergenz), hier nur zusammengefasst; sie lässt sich mit diesem Kern
+Reihe über die Fensterbreite: Rohzeilen einer früheren Messreihe (Spaltengenerierung bis zur Konvergenz), hier nur zusammengefasst; sie lässt sich mit diesem Kern
 nicht nachrechnen (Fenster, Kapazität und Master fehlen), die Zusammenfassung wird aus den Einzelwerten der Datei geprüft."""
 
 import statistics

@@ -4,7 +4,7 @@
         Rechnet die Reihe über die Zeitgrenze T neu (n = 20 Kunden, Gedächtnis k = 5, Zufalls-Seeds 0 bis 11) und schreibt
         data/baender_zeitgrenze.json.
     python tools/messreihe_baender.py fensterbreite PFAD/out_v1_n30.txt
-        Liest die Rohzeilen einer früheren Messreihe (Spaltenerzeugung bis zur Konvergenz, 30 Kunden, Fensterbreite 40/100/200,
+        Liest die Rohzeilen einer früheren Messreihe (Spaltengenerierung bis zur Konvergenz, 30 Kunden, Fensterbreite 40/100/200,
         6 Instanzen je Zelle) und schreibt data/baender_fensterbreite.json; gerechnet wird dabei nichts, nur zusammengefasst.
 
 Gezählt werden erzeugte Labels, nie Sekunden. Jede Zeile des JSON nennt ihre Quelle."""
@@ -90,7 +90,7 @@ def schreibe_fensterbreite(pfad: Path) -> None:
             "quelle": f"{quelle}: Zeilen mit n = 30, Fensterbreite {breite}, k = {k}, Zufalls-Seeds {werte[0][0]} bis {werte[-1][0]} der Messreihe",
         })
     out = {
-        "beschreibung": "Summe der Labels aller Pricing-Aufrufe einer Spaltenerzeugung bis zur Konvergenz; 30 Kunden, Zeitfenster der Breite 40/100/200, "
+        "beschreibung": "Summe der Labels aller Pricing-Aufrufe einer Spaltengenerierung bis zur Konvergenz; 30 Kunden, Zeitfenster der Breite 40/100/200, "
                         "Kapazität 70, 6 Instanzen je Zelle. Rohzeilen einer früheren Messreihe, hier nur zusammengefasst, nicht neu gerechnet.",
         "zeilen": zeilen,
     }
