@@ -58,6 +58,17 @@ Weiter unten: fünf Experimente (🔬), der Abschnitt **🚧 Wo die Annahmen end
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/billigster-weg-mit-grenze-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Gesucht ist der billigste Weg, der trotzdem rechtzeitig ankommt. Ohne Frist genügt es, sich an jeder Station nur die billigste Anreise zu merken. Mit Frist kann gerade diese Anreise zu langsam sein, während eine teurere noch passt. Deshalb führt das Verfahren an jeder Station eine Liste von Einträgen aus Kosten und verbrauchter Zeit, sogenannte **Labels**. Streichen darf es einen Eintrag nur, wenn ein anderer an derselben Station höchstens so viel kostet und höchstens so lange braucht. Die Demo rechnet das an einem kleinen erfundenen Netz Schritt für Schritt vor und zeigt, wie lang die Listen bei erfundenen Kundenrunden werden, wenn man mehr Zeit erlaubt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/billigster-weg-mit-grenze-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Label-Setting mit Zeitgrenze", expanded=True):
     st.markdown(
         """
@@ -292,6 +303,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/billigster-weg-mit-grenze-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein gerichtetes Netz mit Kosten und Zeit je Kante, ein Start, ein Ziel und eine Zeitgrenze $T$. Gesucht ist der Weg vom Start zum Ziel mit den kleinsten Kosten, dessen Gesamtzeit die Grenze nicht übersteigt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G = (V, E)$ | gerichtetes Netz mit Knoten und Kanten |
+| $c_e$, $t_e$ | Kosten und Zeit der Kante $e$ (nicht negativ) |
+| $s$, $z$ | Start und Ziel |
+| $T$ | Zeitgrenze |
+| $(c, t)$ | Label: Kosten und verbrauchte Zeit eines Weges bis zu einem Knoten |
+| $\mathcal{P}_z$ | nicht dominierte Labels am Ziel |
+| $d_{ab}$, $\sigma$ | Entfernung (gleich Fahrzeit) und Bedienzeit je Kunde in der Kundeninstanz |
+| $\pi_j$ | Prämie von Kunde $j$ |
+| $N_k(j)$ | die $k$ nächsten Kunden von $j$ einschließlich $j$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/billigster-weg-mit-grenze-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** *Gegeben:* ein gerichtetes Netz mit Kosten und Zeit je Kante, ein Start, ein Ziel und eine Zeitgrenze. *Gesucht:* der Weg vom Start zum Ziel mit den kleinsten Kosten,
