@@ -293,7 +293,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Was zeigt es |
 |---|---|---|
-| **Nur Kosten und Zeit entscheiden über Dominanz.** | Mit einer zweiten begrenzten Größe (Kapazität) oder mit Zeitfenstern genügt der Vergleich zweier Werte nicht mehr; die Messreihe über die Fensterbreite rechnet mit Fenstern und Kapazität 70 in einer ganzen Spaltengenerierung und ist mit der Reihe über T nicht direkt vergleichbar. | Experiment 4 |
+| **Nur Kosten und Zeit entscheiden über Dominanz.** | Mit einer zweiten begrenzten Größe (Kapazität) genügt der Vergleich zweier Werte nicht mehr, dann muss auch die Last verglichen werden. Reine Zeitfenster mit Warten (früh angekommen wird gewartet, zu spät ist unzulässig) ändern die Regel nicht: Wer früher ankommt, kann nicht später weiterfahren. Die Messreihe über die Fensterbreite rechnet mit Fenstern und Kapazität 70 in einer ganzen Spaltengenerierung und ist mit der Reihe über T nicht direkt vergleichbar. | Experiment 4 |
 | **Die Kosten sind nicht negativ.** | Im Handnetz stimmt der Vergleich mit Dijkstra nur für nichtnegative Kosten; das Label-Setting selbst braucht nichtnegative Zeiten. In der Kundeninstanz sind die Kosten wegen der Prämien negativ, und das Verfahren endet nur, weil jede Fahrt Zeit braucht und T begrenzt. | Experiment 3 |
 | **Gedächtnis k = 5 reicht, um Kreise zu vermeiden.** | Mit k kleiner als die Zahl der Kunden kann eine Tour einen Kunden mehrfach besuchen; die Demo meldet das und rechnet nicht weiter dagegen an. | Experiment 3 |
 | **Gemessen wird an 12 bzw. 6 Instanzen je Zelle.** | Die Spanne zwischen Median und Maximum ist groß (Tabelle in Experiment 4); eine einzelne Instanz kann deutlich vom Median abweichen. | Experiment 4 |
